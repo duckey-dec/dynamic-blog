@@ -1,10 +1,6 @@
 // server/api/blog/[slug].get.ts
 
-interface BlogApiResponse {
-  success: boolean;
-  message?: string;
-  data?: unknown;
-}
+import blogData from "~/data/blog.json";
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, "slug");
@@ -16,44 +12,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const { blogApiBase } = useRuntimeConfig();
-
-  if (!blogApiBase) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "Blog API base URL is not configured.",
-    });
-  }
-
-  try {
-    const response = await $fetch<BlogApiResponse>(
-      `${blogApiBase}/${encodeURIComponent(slug)}`,
-      {
-        method: "GET",
-        headers: {
-          Accept: "application/json",
-        },
-        timeout: 10000,
-      }
-    );
-
-    if (!response.success || !response.data) {
-      throw createError({
-        statusCode: 502,
-        statusMessage:
-          response.message || "Invalid response received from the upstream API.",
-      });
-    }
-
-    return response;
-  } catch (error: any) {
-    if (error.statusCode) {
-      throw error;
-    }
-
-    throw createError({
-      statusCode: error?.response?.status || 502,
-      statusMessage: "Unable to fetch the blog article.",
-    });
-  }
+  // If the JSON is for this blog, return it directly.
+  // Later, when you have multiple blogs, you'll filter by slug here.
+  return blogData;
 });

@@ -9,7 +9,13 @@
     <div
       class="absolute -bottom-24 -left-20 h-[420px] w-[420px] rounded-full bg-indigo-300/20 blur-3xl"
     />
-    <Breadcrumb :title="data.breadcrumb" />
+    <Breadcrumb
+      :title="[
+        { value: 'Home', url: '/' },
+        { value: 'Blog', url: '/blog' },
+        { value: data.title }
+      ]"
+    />
     <header class="relative max-w-7xl mx-auto px-6 lg:px-10 py-12">
 
       <div class="flex items-center justify-between mb-10">
