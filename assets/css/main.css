@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ======================================================
+   Global
+====================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-700 antialiased;
+}
+
+/* ======================================================
+   Rich Content
+====================================================== */
+
+.rich-content {
+  @apply text-slate-700;
+}
+
+.rich-content h1,
+.rich-content h2,
+.rich-content h3,
+.rich-content h4,
+.rich-content h5,
+.rich-content h6 {
+  @apply mt-8 mb-4 font-bold leading-tight text-slate-900;
+}
+
+.rich-content h1 {
+  @apply text-4xl;
+}
+
+.rich-content h2 {
+  @apply text-3xl;
+}
+
+.rich-content h3 {
+  @apply text-2xl;
+}
+
+.rich-content h4 {
+  @apply text-xl;
+}
+
+.rich-content h5,
+.rich-content h6 {
+  @apply text-lg;
+}
+
+.rich-content p {
+  @apply mb-5 leading-8;
+}
+
+.rich-content ul,
+.rich-content ol {
+  @apply mb-5 ml-6;
+}
+
+.rich-content ul {
+  list-style: disc;
+}
+
+.rich-content ol {
+  list-style: decimal;
+}
+
+.rich-content li {
+  @apply mb-2 leading-7;
+}
+
+.rich-content strong {
+  @apply font-bold text-slate-900;
+}
+
+.rich-content em {
+  font-style: italic;
+}
+
+.rich-content a {
+  @apply font-medium text-blue-600 underline underline-offset-2 transition;
+}
+
+.rich-content a:hover {
+  @apply text-blue-700;
+}
+
+.rich-content code {
+  @apply rounded bg-slate-100 px-1.5 py-1 text-sm font-mono text-pink-600;
+}
+
+.rich-content blockquote {
+  @apply my-6 border-l-4 border-blue-600 bg-slate-50 py-3 pl-5 italic text-slate-600;
+}
+
+.rich-content hr {
+  @apply my-8 border-slate-200;
+}
+
+.rich-content img {
+  @apply my-8 rounded-2xl shadow-lg;
+}
+
+/* ======================================================
+   FAQ
+====================================================== */
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .3s ease;
+}
+
+.faq-panel > div {
+  overflow: hidden;
+}
+
+.faq-item[data-open="true"] .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-icon {
+  transition: transform .25s ease;
+}
+
+.faq-item[data-open="true"] .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* ======================================================
+   Animation
+====================================================== */
+
+.fade-in {
+  animation: fadeIn .35s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
