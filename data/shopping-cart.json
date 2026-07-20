@@ -1,0 +1,29 @@
+{
+  "title": "Shopping Cart",
+  "products": [
+    {
+      "id": 1,
+      "name": "Laptop",
+      "description": "Gaming Laptop",
+      "price": 75000,
+      "quantity": 1,
+      "image": "https://via.placeholder.com/300x200?text=Laptop"
+    },
+    {
+      "id": 2,
+      "name": "Wireless Mouse",
+      "description": "Bluetooth Mouse",
+      "price": 1200,
+      "quantity": 2,
+      "image": "https://via.placeholder.com/300x200?text=Mouse"
+    },
+    {
+      "id": 3,
+      "name": "Keyboard",
+      "description": "Mechanical Keyboard",
+      "price": 3500,
+      "quantity": 1,
+      "image": "https://via.placeholder.com/300x200?text=Keyboard"
+    }
+  ]
+}
